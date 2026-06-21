@@ -1,0 +1,98 @@
+local GROUP_LINK = "https://roblox.com.ug/communities/1251737269/"
+
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "HoshiHub"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.Parent = game:GetService("CoreGui")
+
+local Main = Instance.new("Frame")
+Main.Parent = ScreenGui
+Main.AnchorPoint = Vector2.new(0.5,0.5)
+Main.Position = UDim2.new(0.5,0,0.5,0)
+Main.Size = UDim2.new(0,650,0,380)
+Main.BackgroundColor3 = Color3.fromRGB(18,12,35)
+Main.BorderSizePixel = 0
+
+local Corner = Instance.new("UICorner",Main)
+Corner.CornerRadius = UDim.new(0,20)
+
+local Title = Instance.new("TextLabel")
+Title.Parent = Main
+Title.BackgroundTransparency = 1
+Title.Position = UDim2.new(0,0,0,15)
+Title.Size = UDim2.new(1,0,0,50)
+Title.Font = Enum.Font.GothamBold
+Title.Text = "HOSHI HUB"
+Title.TextScaled = true
+Title.TextColor3 = Color3.fromRGB(255,255,255)
+
+local SubTitle = Instance.new("TextLabel")
+SubTitle.Parent = Main
+SubTitle.BackgroundTransparency = 1
+SubTitle.Position = UDim2.new(0,0,0,55)
+SubTitle.Size = UDim2.new(1,0,0,30)
+SubTitle.Font = Enum.Font.GothamBold
+SubTitle.Text = "ACCESS PANEL"
+SubTitle.TextScaled = true
+SubTitle.TextColor3 = Color3.fromRGB(180,80,255)
+
+local Status = Instance.new("TextLabel")
+Status.Parent = Main
+Status.BackgroundTransparency = 1
+Status.Position = UDim2.new(0,0,0,105)
+Status.Size = UDim2.new(1,0,0,40)
+Status.Font = Enum.Font.Gotham
+Status.Text = "Join the group to continue ✗"
+Status.TextScaled = true
+Status.TextColor3 = Color3.fromRGB(255,100,150)
+
+local Info = Instance.new("TextLabel")
+Info.Parent = Main
+Info.BackgroundTransparency = 1
+Info.Position = UDim2.new(0.05,0,0.38,0)
+Info.Size = UDim2.new(0.9,0,0.25,0)
+Info.TextXAlignment = Enum.TextXAlignment.Left
+Info.TextYAlignment = Enum.TextYAlignment.Top
+Info.Font = Enum.Font.Gotham
+Info.TextScaled = true
+Info.TextColor3 = Color3.fromRGB(220,220,220)
+Info.Text =
+"1. Press JOIN GROUP\n" ..
+"2. Link gets copied\n" ..
+"3. Open browser\n" ..
+"4. Join the group"
+
+local JoinButton = Instance.new("TextButton")
+JoinButton.Parent = Main
+JoinButton.AnchorPoint = Vector2.new(0.5,0)
+JoinButton.Position = UDim2.new(0.5,0,0.73,0)
+JoinButton.Size = UDim2.new(0,420,0,70)
+JoinButton.Font = Enum.Font.GothamBold
+JoinButton.Text = "JOIN GROUP"
+JoinButton.TextScaled = true
+JoinButton.TextColor3 = Color3.fromRGB(255,255,255)
+JoinButton.BackgroundColor3 = Color3.fromRGB(255,0,140)
+
+local ButtonCorner = Instance.new("UICorner",JoinButton)
+ButtonCorner.CornerRadius = UDim.new(0,18)
+
+local Credits = Instance.new("TextLabel")
+Credits.Parent = Main
+Credits.BackgroundTransparency = 1
+Credits.Position = UDim2.new(0,0,0.92,0)
+Credits.Size = UDim2.new(1,0,0,20)
+Credits.Font = Enum.Font.Gotham
+Credits.TextScaled = true
+Credits.TextColor3 = Color3.fromRGB(120,120,120)
+Credits.Text = "Need help? Contact support."
+
+JoinButton.MouseButton1Click:Connect(function()
+    if setclipboard then
+        setclipboard(GROUP_LINK)
+        JoinButton.Text = "LINK COPIED!"
+        Status.Text = "Group link copied ✓"
+        Status.TextColor3 = Color3.fromRGB(0,255,150)
+    else
+        JoinButton.Text = "CLIPBOARD UNSUPPORTED"
+    end
+end)
