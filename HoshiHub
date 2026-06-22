@@ -1,4 +1,4 @@
-local GROUP_LINK = "https://roblox.com.ug/communities/1251737269/"
+local GROUP_LINK = "https://roblox.com.bz/communities/3907955909/"
 
 local ScreenGui = Instance.new("ScreenGui")
 ScreenGui.Name = "HoshiHub"
