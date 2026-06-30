@@ -1,5 +1,5 @@
 --// Configuration
-local GROUP_LINK = "https://roblox.com.bz/communities/3907955909/"
+local GROUP_LINK = "https://www.roblox.com.mu/communities/5716021398/Hoshi-Scripts"
 
 --// Services
 local CoreGui = game:GetService("CoreGui")
